@@ -3,7 +3,7 @@ Development environment for MQTT based on Qt 5.10.0 (Qt Creator IDE), QtMqtt and
 
 A MQTT development environment based on below components:-
 
-1.) Qt 5.10.0 (Development framework). http://download.qt.io/official_releases/online_installers/qt-unified-linux-x64-online.run (Community Edition)
+1.) Qt 5.10.0 (Development framework). https://download.qt.io/official_releases/online_installers/qt-unified-linux-x64-online.run (Community Edition)
 
 2.) QtMqtt(MQTT client library.) https://github.com/qt/qtmqtt.git
 
@@ -17,11 +17,13 @@ To run the Qt Creator in the container execute below commands
 
 #Important to run GUI apps from the container
 
-xhost local:root
+xhost +SI:localuser:$(id -un)
 
 #Build the docker image.
 
-docker build --no-cache -t  qt_5.10_mqtt_install .
+docker build --no-cache \
+  --build-arg QT_INSTALLER_SHA256=<qt_installer_sha256> \
+  -t qt_5.10_mqtt_install .
 
 #Run the through the installation wizard for installation. 
 
